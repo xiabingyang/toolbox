@@ -1,0 +1,31 @@
+.resizer {
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.resizer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: var(--border-default);
+  transition: all var(--transition-fast);
+}
+
+.resizer:hover::after {
+  background: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.resizer.active::after {
+  background: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  width: 3px;
+}
